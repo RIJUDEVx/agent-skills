@@ -1,8 +1,7 @@
 ---
 name: build-audit-logs
 description: >-
-  Build or review audit trails in TypeScript/JavaScript apps using evlog (pipelines, typed actions,
-  denials, retention, compliance-style reviews). For application code, not for extending the evlog package.
+  Use when adding or reviewing an audit trail in an app: "who changed this record", "log every denial", "retention policy", "compliance audit", "typed actions", "audit pipeline". Skip when extending the evlog package itself, and skip debugging from existing logs — use analyze-logs.
 ---
 
 # Build or Review an Audit System with evlog
@@ -465,6 +464,6 @@ Then map each finding to the relevant step in the buildout above (e.g. P0 → St
 ## Reference
 
 - Per-framework wiring (Hono, Express, Next.js, standalone): [`references/framework-wiring.md`](references/framework-wiring.md)
-- Docs: [Audit logs overview](https://www.evlog.dev/use-cases/audit/overview). Source at [`apps/docs/content/5.use-cases/4.audit/`](../../../../apps/docs/content/5.use-cases/4.audit/)
-- Source: [`packages/evlog/src/audit.ts`](../../../../packages/evlog/src/audit.ts)
-- Tests: [`packages/evlog/test/core/audit.test.ts`](../../../../packages/evlog/test/core/audit.test.ts)
+- Docs: [Audit logs overview](https://www.evlog.dev/use-cases/audit/overview). Source at [`apps/docs/content/5.use-cases/4.audit/`](https://github.com/evloghq/evlog/tree/main/apps/docs/content/5.use-cases/4.audit)
+- Source: [`packages/evlog/src/audit.ts`](https://github.com/evloghq/evlog/blob/main/packages/evlog/src/audit.ts)
+- Tests: [`packages/evlog/test/core/audit.test.ts`](https://github.com/evloghq/evlog/blob/main/packages/evlog/test/core/audit.test.ts)

@@ -1,6 +1,7 @@
 ---
 name: analyze-logs
-description: Analyze application logs from the .evlog/logs/ directory. Use when debugging errors, investigating slow requests, understanding request patterns, or answering questions about application behavior. Reads structured NDJSON wide events written by evlog's file system drain.
+description: >-
+  Use when the question is about what happened in a running app, not what the code should do: "what happened in prod/QA", "why did this fail for this user", "check the logs", "how many times did this happen", "trace this request", "is this a real user problem". Also use for errors, slow requests, or request patterns recorded in .evlog/logs/. Skip when a failing test or local repro is the signal — use diagnosing-bugs — and skip audit trails — use build-audit-logs.
 license: MIT
 metadata:
   author: HugoRCD

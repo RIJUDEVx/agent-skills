@@ -28,6 +28,8 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Then work out who this touches: use the Blast radius mode of the `interrogate` skill on the planned change. Its findings are constraints on the sketch.
 
+Before a performance refactor, establish a measured baseline split into hard floors and avoidable round trips, waterfalls, and queries. For dead-code deletion across branches, trace surviving callers and merge history so conflict resolution preserves intended optimizations.
+
 ## Phase B: Sketch
 
 Start at least two independent sub-agents, on different model families when available, with the design-sketch task and the Phase A findings. Pass `references/runner-prompt.md` as each one's prompt. If you cannot start them, produce the candidates yourself. Each candidate produces a design package shaped per `references/rationale-template.md`.

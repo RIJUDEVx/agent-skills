@@ -70,7 +70,7 @@ put that ledger in the report. A stage marked "may skip" needs a stated reason.
 | 7 | Prove | Run the proof from stage 1, plus anything impact flagged. See "Proof" |
 | 8 | Review | Run each pass in "Review passes". Fix or decline every finding before the next pass |
 | 9 | Open the PR | Rebase onto `origin/<base>`, then open the PR with the repo rules above. Write the body through `unslop`, with one short line on how you proved the change unless the template covers it. Use `t3-tools` for the T3 steps. Right after `gh pr create`, call `link_pull_request` with the URL if T3 tools are present |
-| 10 | Push and gate | Push the tested commit, run the repo CI command, and wait for the required check to succeed on the head SHA before `gh pr ready`. Then start the watcher. See "Watching" |
+| 10 | Push and gate | Push the tested commit and run any local check the repo docs require. Then `gh pr ready`: many repos skip CI on drafts, so waiting for a required check before ready deadlocks. Wait for the required check on the head SHA, then start the watcher. See "Watching" |
 | 11 | Babysit | Fix real findings and CI failures. Get proof for each fix before you push it. See "Review rules" |
 | 12 | Merge | When the merge gate passes. If the repo uses a merge queue or auto-merge, stay until GitHub reports the PR as merged |
 | 13 | Report | The route and why, the stage ledger, the PR link, the merge commit, your proof, the reviewer model used (and any substitution), and each decision you made for the user |

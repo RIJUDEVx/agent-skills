@@ -118,6 +118,9 @@ changes.
   same way — same input, environment, and run count — and state that in a one-line
   caption. Put the table beside the improvement it documents, not buried in notes.
   Where a number genuinely cannot be measured, say why instead of inventing one.
+  Each row names its condition: a real user path (`cold first visit`, `natural
+  reload`, `navigation`) or a control (`synthetic store write`, `planted cookie`). A
+  control never stands in for the real path; label it a control.
 - **Quick before/after screenshots.** `--attach` the files, alt text after `#`, and put
   a matching `![...](./after.png)` in the body so `gh` rewrites it to the upload URL.
 - Image formats, limits, and edge cases are in the `gh` skill under "Attaching images
@@ -126,7 +129,8 @@ changes.
   a capture.
 
 *Done when:* every claimed improvement has a before/after table with like-for-like
-numbers and a percentage or multiplier for the change where measurement was possible,
+numbers, a stated condition per row, and a percentage or multiplier for the change
+where measurement was possible,
 and every changed UI surface has a before/after capture.
 
 ## 7. Readiness gate

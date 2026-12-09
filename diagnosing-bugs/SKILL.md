@@ -21,6 +21,8 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
 
+For browser reload, navigation, `pagehide`/`unload`, or hydration-handoff bugs, reproduce through real browser navigation (`page.reload()` / `page.goto()`). Synthetic store writes and manually planted cookies are controls, not proof that browser delivery occurred. Prefer repository probes and T3 `preview_*` tools when interactive browser state or auth is needed; avoid accumulating `/tmp` scripts.
+
 ### Ways to construct one, in roughly this order
 
 1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.

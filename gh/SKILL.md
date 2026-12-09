@@ -1,6 +1,7 @@
 ---
 name: gh
-description: Patterns for invoking the GitHub CLI (gh) from agents. Covers structured output, pagination, repo targeting, search vs list, gh api fallback.
+description: >-
+  Use when the task needs GitHub itself: "check GitHub Actions/CI runs", "find out how many minutes our Actions used", "list/search issues or PRs", "create an issue", "comment on a PR", "read a PR", "dispatch a workflow", "check releases", "triage labels", "stacked PRs", "gh api". Also use whenever a repo task needs structured gh output, pagination, or event-driven PR waiting. Called by pr.
 ---
 
 # Reference

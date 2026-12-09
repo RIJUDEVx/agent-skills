@@ -44,34 +44,43 @@ instead. Those are not T3 tasks.
 
 ## Choosing a model
 
-Every sub-agent model comes from the user's T3 favourites, unless a skill names
-one that is on that list. This is the user's standing request to set a model on
-sub-agents, so it counts as asked. Do not fall back to the parent's model because
+Precedence, highest first:
+
+1. A model the user names for this task. Use it if `orchestrator_capabilities`
+   lists it; if not, say so and stop. Never switch unasked.
+2. The tier a skill asks for, from the table below. "Cheapest" means Fast;
+   "strongest" means Strong. This table is the only place skills keep model IDs;
+   other skills name a tier and link here.
+3. Otherwise, the closest match in `favorites` in `~/.t3/userdata/settings.json`.
+
+`favorites` is canonical. Skip any table entry that is not in `favorites` or is in
+`hiddenModels`, and fix the table when that happens. Ignore `client-settings.json`,
+which is older. The favourites are the user's standing request to set a model on
+sub-agents, so it counts as asked: do not fall back to the parent's model because
 a harness rule says to set a model only on request.
 
-1. Pick the tier the skill asks for from the table below. When a skill says
-   "cheapest" use Fast, and when it says "strongest" use Strong.
-2. Check the model with `orchestrator_capabilities`, passing its name as `search`.
-   The default result is a short list, so a missing name there proves nothing.
-3. Set it with `delegate_task` `target`: `providerInstanceId`, `model`, and
-   `options` with the option shown in the table. Native sub-agent tools run on
-   the parent's model, so use them only when that is the right pick.
-4. If a model fails or is deprecated, take the next model in the same tier and
-   say so. If the tier is used up, read `favorites` in
-   `~/.t3/userdata/settings.json` and pick the closest match. Never go outside
-   that list. Ignore `client-settings.json`, which is older.
+To set a model:
+
+1. Check it with `orchestrator_capabilities`, passing its name as `search`. The
+   default result is a short list, so a missing name there proves nothing.
+2. Set it with `delegate_task` `target`: `providerInstanceId`, `model`, and
+   `options` with the option shown. Native sub-agent tools run on the parent's
+   model, so use them only when that is the right pick.
+3. If a model fails or is deprecated, take the next model in the same tier and
+   say so in the report. When the tier is used up, take the closest favourite.
 
 ### Tiers
 
 | Tier | Use for | Models, in order (`providerInstanceId` / `model` / option) |
 |---|---|---|
-| Fast | Cheapest and fastest. Scouts, builders, mergers, `code-review` | `codex` / `gpt-6-luna` / `reasoningEffort: high`; `claudeAgent` / `claude-haiku-5-5` / `effort: medium` |
-| Balanced | Medium reasoning, still fast. A job a Fast model got wrong, or that needs more thought than Fast gives | `opencode` / `opencode-go/mimo-v2.6-flash` / no option |
+| Fast | Scouts, builders, mergers, `code-review` | `claudeAgent` / `claude-haiku-5-5` / `effort: medium` |
+| Balanced | A job a Fast model got wrong, or that needs more thought | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high` |
 | Strong | Design and adversarial review | `claudeAgent` / `claude-opus-5-5` / `effort: medium`; `opencode` / `opencode-go/muse-spark-1.3-contributor` / `variant: high`; `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high` |
 | Cheap strong | Strong work that runs many times, such as review rounds | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high`; `opencode` / `opencode-go/muse-spark-1.3-contributor` / `variant: high` |
 
-Opus, Muse Spark, and DeepSeek are three different model families. When a skill
-asks for models from different families, take them from Strong.
+Opus, Muse Spark, and DeepSeek are three different families. When a skill asks
+for models from different families, take them from Strong. Favourites not in the
+table run only when the user names them or every listed entry is unavailable.
 
 ## Parameters that fail when wrong
 

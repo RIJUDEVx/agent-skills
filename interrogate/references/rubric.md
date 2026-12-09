@@ -44,6 +44,8 @@ Don't penalize simple code for lacking abstraction. Premature abstraction is wor
 
 ## Verification
 
+For pool/stream ownership or Start request-context changes, require verification with real, unmocked lifecycle behavior. For changes whose intent is `perf:`, treat extra queries, cache misses, or a broken SSR warm path as critical correctness failures.
+
 Can you tell that this code works from reading it?
 
 - Are there tests? Do they test behavior or implementation details?

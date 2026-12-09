@@ -1,6 +1,7 @@
 ---
 name: cloudflare
-description: Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation.
+description: >-
+  Use when the task involves Cloudflare or wording like "Cloudflare", "Workers", "pages.dev", "custom domain/subdomain", "noindex QA sites", "edge rules", "Workers paid plan", or when the user describes a hosting, domain, routing, security, or performance need without naming the product. Also use for "we bought a domain, wire it up" and "don't expose or index staging".
 ---
 
 # Discover and build with Cloudflare
