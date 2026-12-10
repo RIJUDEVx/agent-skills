@@ -23,9 +23,9 @@ Reach for the tool named here; do not search or guess.
 | Family | Claude `select:` value | Tools |
 |---|---|---|
 | Delegate | `mcp__t3-code__orchestrator_capabilities,mcp__t3-code__delegate_task,mcp__t3-code__task_status,mcp__t3-code__task_cancel,mcp__t3-code__create_threads` | `orchestrator_capabilities`, `delegate_task`, `task_status`, `task_cancel`, `create_threads` |
-| Threads | `mcp__t3-code__t3_thread_search,mcp__t3-code__t3_thread_read,mcp__t3-code__t3_thread_list,mcp__t3-code__t3_thread_send,mcp__t3-code__t3_thread_wait,mcp__t3-code__t3_thread_launch,mcp__t3-code__t3_thread_configure,mcp__t3-code__t3_thread_update,mcp__t3-code__t3_thread_organize,mcp__t3-code__t3_thread_transfer,mcp__t3-code__t3_thread_interrupt,mcp__t3-code__t3_thread_send_attachments` | `t3_thread_search`, `t3_thread_read`, `t3_thread_list`, `t3_thread_send`, `t3_thread_wait`, `t3_thread_launch`, `t3_thread_configure`, `t3_thread_update`, `t3_thread_organize`, `t3_thread_transfer`, `t3_thread_interrupt`, `t3_thread_send_attachments` |
+| Threads | `mcp__t3-code__t3_thread_search,mcp__t3-code__t3_thread_read,mcp__t3-code__t3_thread_list,mcp__t3-code__t3_thread_send,mcp__t3-code__t3_thread_wait,mcp__t3-code__t3_thread_launch,mcp__t3-code__t3_thread_configure,mcp__t3-code__t3_thread_update,mcp__t3-code__t3_thread_organize,mcp__t3-code__t3_thread_group,mcp__t3-code__t3_thread_transfer,mcp__t3-code__t3_thread_handoff,mcp__t3-code__t3_thread_interrupt,mcp__t3-code__t3_thread_send_attachments` | `t3_thread_search`, `t3_thread_read`, `t3_thread_list`, `t3_thread_send`, `t3_thread_wait`, `t3_thread_launch`, `t3_thread_configure`, `t3_thread_update`, `t3_thread_organize`, `t3_thread_group`, `t3_thread_transfer`, `t3_thread_handoff`, `t3_thread_interrupt`, `t3_thread_send_attachments` |
 | Queue & requests | `mcp__t3-code__t3_queue,mcp__t3-code__t3_pending_request,mcp__t3-code__t3_workflow_stop` | `t3_queue`, `t3_pending_request`, `t3_workflow_stop` |
-| PRs | `mcp__t3-code__link_pull_request,mcp__t3-code__link_pull_requests,mcp__t3-code__unlink_pull_request,mcp__t3-code__unlink_pull_requests,mcp__t3-code__list_thread_pull_requests,mcp__t3-code__watch_pull_request,mcp__t3-code__unwatch_pull_request,mcp__t3-code__read_pull_request_guide,mcp__t3-code__write_pull_request_guides` | `link_pull_request(s)`, `unlink_pull_request(s)`, `list_thread_pull_requests`, `watch_pull_request`, `unwatch_pull_request`, `read_pull_request_guide`, `write_pull_request_guides` |
+| PRs & CI | `mcp__t3-code__pull_request_create,mcp__t3-code__pull_request_read,mcp__t3-code__pull_request_update,mcp__t3-code__pull_request_review,mcp__t3-code__pull_request_respond,mcp__t3-code__pull_request_merge,mcp__t3-code__ci_logs,mcp__t3-code__ci_rerun,mcp__t3-code__link_pull_request,mcp__t3-code__link_pull_requests,mcp__t3-code__unlink_pull_request,mcp__t3-code__unlink_pull_requests,mcp__t3-code__list_thread_pull_requests,mcp__t3-code__watch_pull_request,mcp__t3-code__unwatch_pull_request,mcp__t3-code__read_pull_request_guide,mcp__t3-code__write_pull_request_guides` | `pull_request_create`, `pull_request_read`, `pull_request_update`, `pull_request_review`, `pull_request_respond`, `pull_request_merge`, `ci_logs`, `ci_rerun`, `link_pull_request(s)`, `unlink_pull_request(s)`, `list_thread_pull_requests`, `watch_pull_request`, `unwatch_pull_request`, `read_pull_request_guide`, `write_pull_request_guides` |
 | Issues | `mcp__t3-code__create_issue,mcp__t3-code__comment_on_issue,mcp__t3-code__list_issues,mcp__t3-code__read_issue,mcp__t3-code__link_issue,mcp__t3-code__unlink_issue,mcp__t3-code__list_thread_issues,mcp__t3-code__set_issue_state` | `create_issue`, `comment_on_issue`, `list_issues`, `read_issue`, `link_issue`, `unlink_issue`, `list_thread_issues`, `set_issue_state` |
 | Background | `mcp__t3-code__t3_background_wait` | `t3_background_wait` |
 | Visuals & output | `mcp__t3-code__html_preview,mcp__t3-code__html_render,mcp__t3-code__send_to_user` | `html_preview`, `html_render`, `send_to_user` |
@@ -35,7 +35,8 @@ Reach for the tool named here; do not search or guess.
 | Secrets | `mcp__t3-code__request_secret` | `request_secret` |
 | Worktrees | `mcp__t3-code__t3_worktree_status,mcp__t3-code__t3_worktree_list,mcp__t3-code__t3_worktree_handoff` | `t3_worktree_status`, `t3_worktree_list`, `t3_worktree_handoff` |
 | Projects | `mcp__t3-code__t3_project_clone,mcp__t3-code__t3_project_create,mcp__t3-code__t3_project_read,mcp__t3-code__t3_project_update,mcp__t3-code__t3_project_list,mcp__t3-code__t3_project_delete` | `t3_project_clone`, `t3_project_create`, `t3_project_read`, `t3_project_update`, `t3_project_list`, `t3_project_delete` |
-| Environment | `mcp__t3-code__t3_environment_read,mcp__t3-code__t3_environment_preferences_update` | `t3_environment_read`, `t3_environment_preferences_update` |
+| Environment | `mcp__t3-code__t3_environment_read,mcp__t3-code__t3_environment_preferences_update,mcp__t3-code__t3_environment_links,mcp__t3-code__t3_environment_link` | `t3_environment_read`, `t3_environment_preferences_update`, `t3_environment_links`, `t3_environment_link` |
+| Feedback | `mcp__t3-code__t3_feedback` | `t3_feedback` (T3 tool failures, wrong docs, missing capabilities, or user ask) |
 | Themes | `mcp__t3-code__t3_theme_read,mcp__t3-code__t3_theme_set` | `t3_theme_read`, `t3_theme_set` |
 | Attachments | `mcp__t3-code__t3_attachment_prepare_upload,mcp__t3-code__t3_thread_send_attachments,mcp__t3-code__t3_attachment_discard` | `t3_attachment_prepare_upload`, `t3_thread_send_attachments` (also under Threads), `t3_attachment_discard` |
 
@@ -76,14 +77,16 @@ To set a model:
 
 | Tier | Use for | Models, in order (`providerInstanceId` / `model` / option) |
 |---|---|---|
-| Fast | Scouts, builders, mergers, `code-review` | `claudeAgent` / `claude-haiku-5-5` / `effort: medium` |
-| Balanced | A job a Fast model got wrong, or that needs more thought | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high` |
-| Strong | Design and adversarial review | `claudeAgent` / `claude-opus-5-5` / `effort: medium`; `opencode` / `opencode-go/muse-spark-1.3-contributor` / `variant: high`; `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high` |
+| Fast | Scouts, builders, mergers, `code-review` | `claudeAgent` / `claude-haiku-5-5` / `effort: medium`; `opencode` / `opencode-go/hy4-flash` / `variant: high`; `opencode` / `opencode-go/subq-savant-1.4-free` / `variant: high` |
+| Balanced | A job a Fast model got wrong, or that needs more thought | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high`; `opencode` / `opencode/muse-ember-1.1-free` / `variant: high` |
+| Strong | Design and adversarial review | `claudeAgent` / `claude-opus-5-5` / `effort: medium`; `antigravity` / `gemini-4-hydrogen` / `thought_level: high`; `opencode` / `opencode-go/muse-spark-1.3-contributor` / `variant: high`; `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high` |
 | Cheap strong | Strong work that runs many times, such as review rounds | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high`; `opencode` / `opencode-go/muse-spark-1.3-contributor` / `variant: high` |
 
-Opus, Muse Spark, and DeepSeek are three different families. When a skill asks
-for models from different families, take them from Strong. Favourites not in the
-table run only when the user names them or every listed entry is unavailable.
+Opus, Gemini, Muse Spark, and DeepSeek are four different families. When a skill
+asks for models from different families, take them from Strong (skipping
+whichever family this session already runs on). Favourites not in the table run
+only when the user names them or every listed entry is unavailable. Always
+confirm availability via `orchestrator_capabilities` with `search`.
 
 ## Parameters that fail when wrong
 
@@ -92,10 +95,18 @@ table run only when the user names them or every listed entry is unavailable.
 | `html_preview` | `html` takes inline page text, `path` an absolute `.html` file path; call it before `html_render`. |
 | `html_render` | `title` and `height` are required. |
 | `delegate_task` | `mode` is `"async"` or `"wait"`. Use a distinct `clientRequestId`. |
-| `preview_resize` | `preset` is a device name such as `iphone-se`. |
+| `task_cancel` | Stops a `delegate_task` by `taskId` only, never a background shell task id. |
+| `preview_open` | Local dev servers take `target: { kind: "environment-port", port, path }`, not `url`; parallel subagents pass `reuseExistingTab: false` and keep their `tabId`. |
+| `preview_snapshot` | `save: true` writes a PNG and returns `screenshotPath` without `visibleText`; read state without `save` first. |
+| `preview_evaluate` | Pass `expression` (not `script`). Runs only on your tab or an unclaimed tab. |
+| `preview_resize` | `mode: "preset"` requires `preset` (e.g. `iphone-se`); `{ mode: "freeform", width, height }` or `{ mode: "fill" }`. |
+| `pull_request_read` | Takes `number` (optional on branch PR), `repository`, `include: ["body","checks","threads","comments","diff"]`; rejects `url` and `include: ["meta"]`. |
+| `pull_request_review` / `pull_request_merge` | `approve` and `pull_request_merge` require `expectedHeadSha` matching `headSha` from `pull_request_read`. |
+| `watch_pull_request` / `unwatch_pull_request` / `link_pull_request` | Require `url`, or `repository` + `number` (`watch_pull_request` takes `until: "checks"` or `"merged"`). |
 | `run_scheduled_task_now` | Pass `taskId`, not `scheduledTaskId`. |
 | `t3_thread_read` | `afterPosition` is -1 or greater; `-1` reads from the start, then follow `nextPosition`. |
 | `t3_queue` | Use `action` (`list`, `read`, `edit`, `cancel`, `reorder`, `promote_to_steer`). |
+| `t3_feedback` | Send on `t3` tool failures, wrong docs, missing capabilities, or user ask; use `turns`, never paste conversation text. |
 
 ## Visuals
 
@@ -103,6 +114,21 @@ Show a chart, diagram, or page in the thread: call `html_preview` with `html`,
 then `html_render` with `title` and `height`, before the final reply. Keep the
 visual inline in the reply. Never `open` an HTML file, and never start a server.
 Write a PNG file only when the user asks for a file to post elsewhere.
+
+## Browser
+
+Use the T3 `preview_*` tools whenever browser work or UI screenshots are
+asked for — never fall back to OpenCode's desktop `tools.browser.*` (`[browser.not_attached]`)
+or ad-hoc Playwright/Vitest screenshot scripts while `preview_*` is available.
+Only `t3_preview_list` entries with `runtime: "server"` can be automated here;
+desktop-runtime tabs cannot be controlled, so tell the user if only a desktop
+tab exists rather than passing its `tabId`.
+
+1. Open the running app with `preview_open`: `target: { kind: "environment-port", port, path }` for local dev servers, `url` for remote/QA pages.
+2. Wait cleanly with `preview_wait_for` (`selector` / `text` / `urlIncludes`), resize with `preview_resize` if wide tables or drawers clip, and inspect state/DOM with `preview_snapshot()` (without `save: true`) or `preview_evaluate` (when portaled dialogs exceed `accessibilityTree`'s ~10–20 KB cap).
+3. Capture with `preview_snapshot({ save: true })`, read `screenshotPath` to verify the target UI rendered cleanly (not a blank or pre-paint frame), and close tabs you opened via `t3_preview_close` before finishing unless the user asked for or uses them.
+
+Never call `preview_*` unasked to verify your own code edits.
 
 ## Background waits
 
@@ -115,9 +141,17 @@ delegated work). Never wait by polling with `Monitor`, `sleep`, or
 
 ## PRs
 
-Call `link_pull_request` with the PR URL right after `gh pr create`, before
-anything else. Call `watch_pull_request` only when this thread owns the PR and is
-babysitting it. Call `unwatch_pull_request` before any handoff or question.
+Prefer `pull_request_create` (pushes, opens, and auto-links), `pull_request_read`,
+`pull_request_update`, `pull_request_review`, `pull_request_respond`,
+`pull_request_merge`, `ci_logs`, and `ci_rerun` over `gh` CLI when available;
+use `gh` CLI only when attachment uploads (`--attach`) or project boards
+(`--project`) are needed, and call `link_pull_request` with the URL right after
+`gh pr create`.
+
+Call `watch_pull_request` only when this thread owns the PR and is babysitting it
+(`until: "checks"` when handing back, `"merged"` when finishing the merge), after
+answering existing comments; then end your turn. Call `unwatch_pull_request`
+before any handoff or question.
 
 `write_pull_request_guides` starts review-guide runs (up to 20 PRs, minutes each,
 in a temporary checkout); read the stored guide with `read_pull_request_guide`,

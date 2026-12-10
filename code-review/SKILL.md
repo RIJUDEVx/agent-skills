@@ -58,7 +58,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
 - **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
 - **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
-- **Cap Evasion**: useful multi-line comments or JSDoc squashed onto one line, or hooks/exports moved into an unrelated host file, solely to stay under a configured line or export cap. → split the cohesive module; ratchet the lint baseline down.
+- **Cap Evasion**: useful multi-line comments or JSDoc squashed onto one line, or hooks/exports moved into an unrelated host file, solely to stay under a configured line or export cap. → split the cohesive module cleanly instead of gaming the check.
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
@@ -82,7 +82,9 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Keep the `hard` and `judgement` labels in the Standards report. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Lead with a brief plain-English summary before the two axis sections: what this change does in product/system terms (using the repo's domain glossary when present), what actually breaks or risks regression (root cause plus performance, security, or data impact), and the top actions needed.
+
+Present the two reports under separate `## Standards` and `## Spec` headings, rewritten in clear readable prose rather than raw subagent shorthand or bare SHA/line dumps. Keep the `hard` and `judgement` labels in `## Standards` (a judgement call never becomes a hard finding), do **not** merge or rerank findings across axes (see _Why two axes_), and drop repo boilerplate that clearly does not apply to the PR type (for example, UI screenshot checklists on backend-only or vendoring sync PRs).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
