@@ -123,8 +123,7 @@ changes.
   control never stands in for the real path; label it a control.
 - **Quick before/after screenshots.** `--attach` the files, alt text after `#`, and put
   a matching `![...](./after.png)` in the body so `gh` rewrites it to the upload URL.
-- Image formats, limits, and edge cases are in the `gh` skill under "Attaching images
-  and videos".
+- Image formats, limits, and edge cases are in the `gh` skill's `references/attachments.md`.
 - The screenshot section is mandatory for any UI change, and every changed surface gets
   a capture.
 
@@ -160,7 +159,7 @@ head SHA.
 ## 9. Stacked PRs
 
 When the change has to land as a chain of PRs, build it with `gh stack` (see the
-`gh` skill, "Stacked pull requests") rather than opening each PR by hand. Each
+`gh` skill, `references/stacked-prs.md`) rather than opening each PR by hand. Each
 PR still needs its own title, body, labels, and readiness check against its own
 base, so steps 3–8 apply to every layer.
 

@@ -98,7 +98,7 @@ when stacked PRs were asked for.
 
 When the user asks for stacked PRs, or the slices of a Split route must land in
 order, build them with `gh stack` instead of one PR (see the `gh` skill,
-"Stacked pull requests"). In a non-interactive harness, submit with `--auto` and
+`references/stacked-prs.md`). In a non-interactive harness, submit with `--auto` and
 `--open`, since new PRs are drafts otherwise. Every layer still needs its own
 proof and readiness gate, and a lower PR must merge before the one above it is
 retargeted and re-checked.
