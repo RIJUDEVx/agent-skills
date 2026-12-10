@@ -59,6 +59,9 @@ which is older. The favourites are the user's standing request to set a model on
 sub-agents, so it counts as asked: do not fall back to the parent's model because
 a harness rule says to set a model only on request.
 
+Run at most three sub-agents and delegates at once; queue the rest and start each
+as a slot frees. Give each one a small, single-concern brief.
+
 To set a model:
 
 1. Check it with `orchestrator_capabilities`, passing its name as `search`. The

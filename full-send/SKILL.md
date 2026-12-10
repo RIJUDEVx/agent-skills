@@ -66,7 +66,7 @@ put that ledger in the report. A stage marked "may skip" needs a stated reason.
 | 3 | Impact | Use the Blast radius mode of `interrogate`: who and what this touches, and the one fact it is safe because of. May skip only for a local change with no shared code, schema, API, auth, or data |
 | 4 | Design | Design and Split routes, when the shape is open: run `architect` |
 | 5 | Plan | Split route: run `to-tickets` |
-| 6 | Build | Read the `implement` guide. Direct and Design use its TDD loop when there is a cheap test target. Split uses "Fan out a spec". If you are on the default branch, create a branch first. Use the smallest change that works, and fix the case that happened, not every case that could |
+| 6 | Build | Read the `implement` guide. Direct and Design use its TDD loop when there is a cheap test target. Split uses "Fan out a spec". Start from a fresh base: `git fetch`, then branch from `origin/<base>` (or rebase the task branch onto it). Commit each step once its check passes, staging the paths you changed by name. Use the smallest change that works, and fix the case that happened, not every case that could |
 | 7 | Prove | Run the proof from stage 1, plus anything impact flagged. See "Proof" |
 | 8 | Review | Run each pass in "Review passes". Fix or decline every finding before the next pass |
 | 9 | Open the PR | Rebase onto `origin/<base>`, then open the PR with the repo rules above. Write the body through `unslop`, with one short line on how you proved the change unless the template covers it. Use `t3-tools` for the T3 steps. Right after `gh pr create`, call `link_pull_request` with the URL if T3 tools are present |
@@ -120,8 +120,12 @@ count only when a run proves them.
 
 ### Models
 
-Every sub-agent model comes from the tiers in the `t3-tools` skill ("Choosing a
-model"). That skill also says how to set one and what to do when one fails.
+A model the user names with the request (`using only model:<provider>/<model>`)
+runs every sub-agent on this task, reviewers included, and replaces the table
+below. This thread plans, integrates and checks; it hands the build work to that
+model rather than doing it on its own. Otherwise every sub-agent model comes from
+the tiers in the `t3-tools` skill ("Choosing a model"). That skill also says how
+to set one and what to do when one fails.
 
 | Work | Tier |
 |---|---|
