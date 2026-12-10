@@ -93,7 +93,6 @@ available in every repo. Upstream, license, and what came from where:
 | `vitest` | [antfu/skills](https://github.com/antfu/skills) | MIT |
 | `writing-for-agents`, `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT (see above) |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 (see below) |
-| `cloudflare` | [cloudflare/skills](https://github.com/cloudflare/skills) | Apache-2.0 (see below) |
 | `no-use-effect` | [alejandrobailo/no-use-effect](https://github.com/alejandrobailo/no-use-effect) | none published |
 
 `no-use-effect` ships no license file upstream, so it is not clear-cut for
@@ -137,7 +136,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Apache License 2.0 for `impeccable` and `cloudflare`
+### Apache License 2.0 for `impeccable`
 
 ```
 
