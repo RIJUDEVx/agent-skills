@@ -1,6 +1,7 @@
 ---
 name: writing-for-agents
-description: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.
+description: >-
+  Use when writing or editing anything an agent reads: "SKILLS.md", "create a skill", "update the skill", "improve the skill descriptions", "AGENTS.md", "CODING_STANDARDS.md", "CONTRIBUTING.md", "llms.txt", "agent-facing docs", "add rules so future agents stop doing X", or "write a prompt for an agent". Skip end-user product docs.
 ---
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.

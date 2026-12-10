@@ -17,8 +17,8 @@ Before writing anything:
   have not read does not count.
 - **Base branch.** The repo says it (`Dev`, `main`, `develop`), otherwise the remote
   default: `git symbolic-ref --short refs/remotes/origin/HEAD`. Never guess.
-- **Existing PR.** `gh pr view --json title,body,labels,assignees,projects,isDraft`.
-  Update it rather than opening a second one.
+- **Existing PR.** `gh pr view --json title,body,labels,assignees,projectItems,isDraft`
+  (or `pull_request_read` when T3 tools are active). Update it rather than opening a second one.
 - **The change.** `git diff <base>...HEAD` and `git log <base>..HEAD --oneline`.
 - **The issue behind the branch,** when one exists. Fetch it; never invent an issue.
 - **Reverse state.** Archive ↔ restore, open ↔ close. When the change has one, both
@@ -118,34 +118,53 @@ changes.
   same way — same input, environment, and run count — and state that in a one-line
   caption. Put the table beside the improvement it documents, not buried in notes.
   Where a number genuinely cannot be measured, say why instead of inventing one.
-- **Quick before/after screenshots.** `--attach` the files, alt text after `#`, and put
-  a matching `![...](./after.png)` in the body so `gh` rewrites it to the upload URL.
-- Image formats, limits, and edge cases are in the `gh` skill under "Attaching images
-  and videos".
+  Each row names its condition: a real user path (`cold first visit`, `natural
+  reload`, `navigation`) or a control (`synthetic store write`, `planted cookie`). A
+  control never stands in for the real path; label it a control.
+- **Quick before/after screenshots.** Capture the running app on its real page with
+  real data — never synthetic component renders or stand-in data. In T3 Code, use the
+  `t3-tools` Browser flow (`preview_open` -> `preview_wait_for` -> `preview_resize` if
+  clipped -> `preview_snapshot({ save: true })`, read the PNG to verify it painted,
+  then `t3_preview_close`); do **not** write ad-hoc Playwright scripts, use OpenCode's
+  `tools.browser.*`, or hack Vitest screenshots while `preview_*` is available. Use
+  Playwright or repo browser tooling only outside T3 Code or when `preview_*` fails.
+- **`--attach` uploads.** Pass `--attach` on the same `gh pr create`/`gh pr edit` call
+  that writes `./file.png` with alt text after `#`. On later body edits, keep existing
+  `https://github.com/user-attachments/...` URLs rather than reverting them to
+  `./file.png`. Image formats, limits, and edge cases are in the `gh` skill's
+  `references/attachments.md`. (`pull_request_create` and `pull_request_update` omit
+  image uploads and project boards, so use `gh` when either is needed, then
+  `link_pull_request`.)
 - The screenshot section is mandatory for any UI change, and every changed surface gets
   a capture.
 
 *Done when:* every claimed improvement has a before/after table with like-for-like
-numbers and a percentage or multiplier for the change where measurement was possible,
+numbers, a stated condition per row, and a percentage or multiplier for the change
+where measurement was possible,
 and every changed UI surface has a before/after capture.
 
 ## 7. Readiness gate
 
-Push the tested commit before checking. Checks attach to the remote SHA.
+Rebase onto fresh `origin/<base>` (`git fetch origin <base>`) and push the locally
+tested commit before checking. Checks attach to the remote SHA.
 
 - Run the repo's documented CI command, not a generic one.
-- Mark ready only on green: `gh pr ready`. A pending or failing check stays a draft.
-- Trust the forge's verdict, not a green checklist. Ready means GitHub agrees the
-  required check succeeded on the pushed SHA.
+- If workflows run CI on drafts, wait for required checks on the pushed head SHA
+  before marking ready (`gh pr ready` or `pull_request_update({ ready: true })`).
+- If workflows skip drafts, mark ready after pushing and letting the push settle (do
+  not mark ready in the same second as `git push`, or concurrency cancellation can drop
+  the `ready_for_review` run and leave draft's `skipped` check).
+- Trust an executed pass on the head SHA, not a checklist or a `skipped` draft check.
 - The body points at behaviour; it does not restate check results.
 
-*Done when:* the draft is marked ready only after the required check is green on the
-head SHA.
+*Done when:* the branch sits cleanly on current `origin/<base>`, local checks passed,
+and the forge workflow actually ran (not `skipped`) and passed on the head SHA.
 
 ## 8. Updating an existing PR
 
-- `gh pr edit` for title, body, labels, boards, and the issue link.
-- Preserve existing screenshots; only add new ones.
+- `gh pr edit` (or `pull_request_update`) for title, body, labels, boards, and links.
+- Preserve existing `user-attachments` screenshot URLs (re-run `--attach` for any new
+  local `./file.png` placeholders); only add new captures when surfaces change.
 - Re-check the invariants in steps 3–7 after every edit, including the issue keyword: a
   PR that grew extra cleanup still `Closes` its issue.
 - In T3 Code, call `link_pull_request` after `gh pr create`, and `watch_pull_request`
@@ -156,7 +175,7 @@ head SHA.
 ## 9. Stacked PRs
 
 When the change has to land as a chain of PRs, build it with `gh stack` (see the
-`gh` skill, "Stacked pull requests") rather than opening each PR by hand. Each
+`gh` skill, `references/stacked-prs.md`) rather than opening each PR by hand. Each
 PR still needs its own title, body, labels, and readiness check against its own
 base, so steps 3–8 apply to every layer.
 

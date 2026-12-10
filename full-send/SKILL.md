@@ -66,11 +66,11 @@ put that ledger in the report. A stage marked "may skip" needs a stated reason.
 | 3 | Impact | Use the Blast radius mode of `interrogate`: who and what this touches, and the one fact it is safe because of. May skip only for a local change with no shared code, schema, API, auth, or data |
 | 4 | Design | Design and Split routes, when the shape is open: run `architect` |
 | 5 | Plan | Split route: run `to-tickets` |
-| 6 | Build | Read the `implement` guide. Direct and Design use its TDD loop when there is a cheap test target. Split uses "Fan out a spec". If you are on the default branch, create a branch first. Use the smallest change that works, and fix the case that happened, not every case that could |
+| 6 | Build | Read the `implement` guide. Direct and Design use its TDD loop when there is a cheap test target. Split uses "Fan out a spec". Start from a fresh base: `git fetch`, then branch from `origin/<base>` (or rebase the task branch onto it). Commit each step once its check passes, staging the paths you changed by name. Use the smallest change that works, and fix the case that happened, not every case that could |
 | 7 | Prove | Run the proof from stage 1, plus anything impact flagged. See "Proof" |
 | 8 | Review | Run each pass in "Review passes". Fix or decline every finding before the next pass |
-| 9 | Open the PR | Rebase onto `origin/<base>`, then open the PR with the repo rules above. Write the body through `unslop`, with one short line on how you proved the change unless the template covers it. Use `t3-tools` for the T3 steps. Right after `gh pr create`, call `link_pull_request` with the URL if T3 tools are present |
-| 10 | Push and gate | Push the tested commit, run the repo CI command, and wait for the required check to succeed on the head SHA before `gh pr ready`. Then start the watcher. See "Watching" |
+| 9 | Open the PR | Rebase onto `origin/<base>`, then open the PR with the repo rules above (in T3 Code, prefer `pull_request_create`, or `gh pr create` + `link_pull_request` when `--attach` uploads or `--project` boards are needed). Write the body through `unslop`, with one short line on how you proved the change unless the template covers it |
+| 10 | Push and gate | Push a tested commit rebased onto fresh `origin/<base>` and run any local check the repo docs require. Let the push settle before `gh pr ready` / `pull_request_update({ ready: true })` (never mark ready in the same second as `git push`, or concurrency cancellation can skip CI cleanly) — many repos skip CI on drafts, so marking ready starts the gate. Verify an executed workflow ran (not `skipped`) and passed on the head SHA, then start the watcher (`until: "merged"` when merging yourself, `"checks"` otherwise). See "Watching" |
 | 11 | Babysit | Fix real findings and CI failures. Get proof for each fix before you push it. See "Review rules" |
 | 12 | Merge | When the merge gate passes. If the repo uses a merge queue or auto-merge, stay until GitHub reports the PR as merged |
 | 13 | Report | The route and why, the stage ledger, the PR link, the merge commit, your proof, the reviewer model used (and any substitution), and each decision you made for the user |
@@ -98,7 +98,7 @@ when stacked PRs were asked for.
 
 When the user asks for stacked PRs, or the slices of a Split route must land in
 order, build them with `gh stack` instead of one PR (see the `gh` skill,
-"Stacked pull requests"). In a non-interactive harness, submit with `--auto` and
+`references/stacked-prs.md`). In a non-interactive harness, submit with `--auto` and
 `--open`, since new PRs are drafts otherwise. Every layer still needs its own
 proof and readiness gate, and a lower PR must merge before the one above it is
 retargeted and re-checked.
@@ -120,8 +120,12 @@ count only when a run proves them.
 
 ### Models
 
-Every sub-agent model comes from the tiers in the `t3-tools` skill ("Choosing a
-model"). That skill also says how to set one and what to do when one fails.
+A model the user names with the request (`using only model:<provider>/<model>`)
+runs every sub-agent on this task, reviewers included, and replaces the table
+below. This thread plans, integrates and checks; it hands the build work to that
+model rather than doing it on its own. Otherwise every sub-agent model comes from
+the tiers in the `t3-tools` skill ("Choosing a model"). That skill also says how
+to set one and what to do when one fails.
 
 | Work | Tier |
 |---|---|
@@ -257,8 +261,9 @@ Before you post any comment on the user's behalf, read
 A question in a normal message goes unseen, and the thread looks done. To ask the
 user something, use the harness's question tool so the thread shows that it is
 waiting: `AskUserQuestion` in Claude Code, `request_user_input` in Codex, or the
-question tool your harness has. Put all the context in the question: the PR link,
-what blocks you, and the options with your recommendation first.
+question tool your harness has. Keep the ask short and in plain words: state the
+PR link, what blocks you, and concrete options (recommendation first) without
+dumping a multi-paragraph spec wall.
 
 Ask only when you cannot continue alone:
 

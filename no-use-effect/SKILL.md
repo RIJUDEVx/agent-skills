@@ -1,13 +1,13 @@
 ---
 name: no-use-effect
-description: "ALWAYS ACTIVE in React and React Native repos. Enforces a strict no-direct-useEffect rule. Never write useEffect directly — use derived state, event handlers, useMemo, useSyncExternalStore, data-fetching libraries, key-based resets, or useMountEffect instead. Triggers on all React component code: writing new components, editing existing ones, reviewing code, fixing bugs, or refactoring. Also triggers when user mentions useEffect, side effects, data fetching, state sync, or component lifecycle. Does not apply to non-React code, and a repo's own AGENTS.md rule wins over this default."
+description: "Opt-in when explicitly invoked or required by a repository AGENTS.md. Enforces a no-direct-useEffect rule only in repositories that choose it."
 ---
 
 # No Direct useEffect
 
 Never call `useEffect` directly. For the rare case of syncing with an external system on mount, use `useMountEffect()`.
 
-This rule is the default in React and React Native code. A repo's own `AGENTS.md` rule wins when it says otherwise, and it never applies to non-React code.
+This rule applies only when explicitly invoked or required by repository policy.
 
 ```tsx
 export function useMountEffect(effect: () => void | (() => void)) {

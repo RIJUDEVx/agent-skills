@@ -45,7 +45,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - builds the ticket test-first with the TDD loop in this skill;
    - merges the integration branch tip into its own branch before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. After every conflict or dead-code cleanup, run a Preservation Audit: inspect callers and both branch versions to ensure the surviving code retains intended batching, caching, and other optimizations.
 
 6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
@@ -60,6 +60,8 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 TDD is the red → green loop. This section is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+
+Before choosing a Red-Green seam, read the repository test policy (for this repo, `crm/TESTING.md` and `CONTRIBUTING.md`) and use its permitted tier: integration, browser component, property test, or E2E step.
 
 ### What a good test is
 

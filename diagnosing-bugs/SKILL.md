@@ -21,12 +21,14 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
 
+For browser reload, navigation, `pagehide`/`unload`, or hydration-handoff bugs, reproduce through real browser navigation (`page.reload()` / `page.goto()`). Synthetic store writes and manually planted cookies are controls, not proof that browser delivery occurred. Prefer repository probes and T3 `preview_*` tools when interactive browser state or auth is needed; avoid accumulating `/tmp` scripts.
+
 ### Ways to construct one, in roughly this order
 
 1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.
 2. **Curl / HTTP script** against a running dev server.
 3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
-4. **Headless browser script** (Playwright / Puppeteer) that drives the UI and asserts on DOM/console/network.
+4. **Live or headless browser** (in T3 Code, drive via `preview_*` per `t3-tools` — never OpenCode's `tools.browser.*`; outside T3 Code, use Playwright / repo E2E runner) that exercises the UI and asserts on DOM, console, or network.
 5. **Replay a captured trace.** Save a real network request / payload / event log to disk; replay it through the code path in isolation.
 6. **Throwaway harness.** Spin up a minimal subset of the system (one service, mocked deps) that exercises the bug code path with a single function call.
 7. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.

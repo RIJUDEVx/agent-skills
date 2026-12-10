@@ -93,7 +93,6 @@ available in every repo. Upstream, license, and what came from where:
 | `vitest` | [antfu/skills](https://github.com/antfu/skills) | MIT |
 | `writing-for-agents`, `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT (see above) |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 (see below) |
-| `cloudflare` | [cloudflare/skills](https://github.com/cloudflare/skills) | Apache-2.0 (see below) |
 | `no-use-effect` | [alejandrobailo/no-use-effect](https://github.com/alejandrobailo/no-use-effect) | none published |
 
 `no-use-effect` ships no license file upstream, so it is not clear-cut for
@@ -102,14 +101,7 @@ copy before publishing this repo.
 
 `pr` was written for this repo and is covered by the MIT license in [LICENSE](./LICENSE).
 
-The `impeccable` copy in this repo is modified from pbakaus/impeccable v4.7.0 (engine
-0.1.16). Changes: merged the repo's `design-engineering` rules in — new
-`reference/details-states.md`, edits to `details-type.md`, `details-motion.md`,
-`details-a11y.md`, `craft-floor.md`, `typeset.md`, `animate.md`, `polish.md`,
-`SKILL.md` routing and Setup, `routing.md`, `operate.md`, `doctor.md`, plus a split of
-`critique.md` into `critique-reference.md`. `reference/details-states.md` is original
-to this repo and covered by [LICENSE](./LICENSE); the modified upstream files remain
-Apache 2.0 and carry notices in the files themselves.
+The `impeccable` copy in this repo is modified from pbakaus/impeccable v4.13.6 (engine 0.1.40). Changes: the `design-engineering` rules live in the `reference/details-*.md` files, with `reference/details-states.md` as the hover, focus and layout-stability reference; SKILL.md has a "This copy" section for the hand-synced fork (no `npx impeccable update`); and routing, doctor, craft-floor and the Claude-side question wording are adjusted to match. Those new details files and the fork edits are covered by [LICENSE](./LICENSE); the modified upstream files remain Apache 2.0 and carry notices in the files themselves.
 
 ### MIT notice for the imported skills
 
@@ -137,7 +129,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Apache License 2.0 for `impeccable` and `cloudflare`
+### Apache License 2.0 for `impeccable`
 
 ```
 

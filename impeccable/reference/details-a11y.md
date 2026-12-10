@@ -1,4 +1,4 @@
-<!-- Modified from pbakaus/impeccable v4.7.0 for this fork; see THIRD_PARTY_NOTICES.md. -->
+<!-- Modified from pbakaus/impeccable v4.13.6 for this fork; see THIRD_PARTY_NOTICES.md. -->
 
 Most accessibility is free if you use the platform. Reviewing means two walks: keyboard-only, where every flow completes without a mouse, then screen-reader, where every control announces a name, a role and its state. When unsure, take the platform default over a custom rebuild, and remove ARIA rather than add it.
 

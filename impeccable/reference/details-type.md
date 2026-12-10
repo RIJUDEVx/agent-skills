@@ -1,4 +1,4 @@
-<!-- Modified from pbakaus/impeccable v4.7.0 for this fork; see THIRD_PARTY_NOTICES.md. -->
+<!-- Modified from pbakaus/impeccable v4.13.6 for this fork; see THIRD_PARTY_NOTICES.md. -->
 
 How text renders, wraps, and behaves in mixed-direction content. Bad wrapping, widows and truncation only show up at real content lengths, so read the rendered page rather than scanning the code. [typeset.md](typeset.md) owns measure, hierarchy, and role decisions.
 

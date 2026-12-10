@@ -28,6 +28,8 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Then work out who this touches: use the Blast radius mode of the `interrogate` skill on the planned change. Its findings are constraints on the sketch.
 
+Before a performance refactor, establish a measured baseline split into hard floors and avoidable round trips, waterfalls, and queries. For dead-code deletion across branches, trace surviving callers and merge history so conflict resolution preserves intended optimizations.
+
 ## Phase B: Sketch
 
 Start at least two independent sub-agents, on different model families when available, with the design-sketch task and the Phase A findings. Pass `references/runner-prompt.md` as each one's prompt. If you cannot start them, produce the candidates yourself. Each candidate produces a design package shaped per `references/rationale-template.md`.
@@ -224,7 +226,7 @@ Apply the **deletion test** to anything you suspect is shallow: would deleting i
 
 ### 2. Present candidates as an HTML report
 
-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path. In T3 Code, render it via `html_preview` / `html_render` instead of opening the file.
 
 The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
 

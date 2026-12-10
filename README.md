@@ -73,7 +73,6 @@ These are not part of the pipeline above. They are here because every repo needs
   > ```
 - **[improve-animations](./improve-animations/SKILL.md)**: Surveys a codebase's motion code and writes prioritized, self-contained plans for other agents to execute. Read-only on source.
 - **[vitest](./vitest/SKILL.md)**: Vitest's API, mocking, configuration, and test filtering, in one reference.
-- **[cloudflare](./cloudflare/SKILL.md)**: Picks the Cloudflare product for a job, then loads the reference for it.
 - **[analyze-logs](./analyze-logs/SKILL.md)** and **[build-audit-logs](./build-audit-logs/SKILL.md)**: Read structured wide-event logs, and build or review an audit trail on top of them.
 
 ## Setup
@@ -117,7 +116,7 @@ Most of these started as other people's skills. I cut them down, joined them int
 - [antfu/skills](https://github.com/antfu/skills): `vitest`.
 - [emilkowalski/skills](https://github.com/emilkowalski/skills): `improve-animations`.
 - [evloghq/evlog](https://github.com/evloghq/evlog): `analyze-logs`, `build-audit-logs`.
-- [pbakaus/impeccable](https://github.com/pbakaus/impeccable) and [cloudflare/skills](https://github.com/cloudflare/skills), both Apache 2.0: `impeccable`, `cloudflare`.
+- [pbakaus/impeccable](https://github.com/pbakaus/impeccable) and the `impeccable` skill is Apache 2.0.
 - [alejandrobailo/no-use-effect](https://github.com/alejandrobailo/no-use-effect): `no-use-effect`.
 
 `pr` is written here. It started from the selegic-core PR skill, with the repo-specific parts replaced by rules for reading a repo's own conventions. `impeccable` carries local additions: `reference/details-states.md` and the edits recorded in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

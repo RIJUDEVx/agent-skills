@@ -7,12 +7,11 @@ creep, and push back when a finding is wrong.
 
 ### Reviewer model
 
-- In T3 Code, send each round to `opencode-go/deepseek-v4.1-flash` at `variant`
-  `high`, through `delegate_task` with `target` set to provider instance
-  `opencode`, that model, and that option. Record the model and variant.
-- If that model fails, use the next model in the Cheap strong tier of the
-  `t3-tools` skill (Muse Spark 1.3 Contributor at `variant` `high`). State the
-  substitution in the final report. Do not block on it.
+- In T3 Code, send each round to the first Cheap strong model in the `t3-tools`
+  skill, through `delegate_task`. A model the user named for this task wins.
+  Record the model and option.
+- If it fails, take the next Cheap strong model and state the substitution in
+  the final report. Do not block on it.
 - Outside T3 Code, use the harness's native reviewer route.
 
 ### Budget
@@ -49,9 +48,10 @@ Review only. Do not edit, commit, push, comment on PRs, or start subagents.
 Repo: <abs path> Base: <sha> Intent: <intent> Out of scope: <scope> Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Read surrounding code. Find bugs, broken callers, mismatch with intent.
-Skip style unless it hides a bug. Hold to the smallest change. Flag code,
-tests, or guards the intent does not need. Other paths, rare cases, small
-perf, extra compat: nits.
+Skip style unless it hides a bug. Hold to the smallest change. Flag code, tests, or guards the intent does not need.
+For explicit `perf:`, caching, reliability, or data-integrity intent, evaluate
+other paths, rare cases, and small measured costs against that intent; do not
+auto-decline them as nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
 Reply:
 VERDICT: APPROVE or CHANGES
@@ -60,8 +60,9 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
 
 ### Answer findings
 
-Check each finding and its severity yourself. Another path, rare case, or small
-cost is a nit, whatever label it came with.
+Check each finding and severity yourself. For explicit `perf:`, caching, reliability,
+or data-integrity intent, a costly edge case or alternate path can be a real defect;
+judge it against the promised behavior and measured evidence.
 
 - Agree: make the smallest fix. Prefer delete or narrow over a new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test that fails

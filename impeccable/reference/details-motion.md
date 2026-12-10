@@ -1,4 +1,4 @@
-<!-- Modified from pbakaus/impeccable v4.7.0 for this fork; see THIRD_PARTY_NOTICES.md. -->
+<!-- Modified from pbakaus/impeccable v4.13.6 for this fork; see THIRD_PARTY_NOTICES.md. -->
 
 Micro-interaction recipes: interruptible transitions, press feedback, staged entrances and exits, icon swaps, and compositing. [animate.md](animate.md) decides whether something moves; this file sets the values once it does. Every duration, curve, scale and blur is a specific value: `cubic-bezier(0.2, 0, 0, 1)` is not `cubic-bezier(0.4, 0, 0.2, 1)`, and `0.96` is not `0.95`.
 
