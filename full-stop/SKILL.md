@@ -51,6 +51,6 @@ user. If someone else merged it, report that instead.
   needed. Follow full-send's rules for asking the user.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question. Report
-the route and why, the stage ledger, the PR link, final head, verdict, proof, reviewer outcome, and
+the size and why, the stages run, the PR link, final head, verdict, proof, reviewer outcome, and
 remaining risks.
 State whether the PR is still open and unmerged.
