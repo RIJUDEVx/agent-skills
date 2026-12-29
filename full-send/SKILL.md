@@ -94,8 +94,8 @@ Every size runs stages 1, 2, 6, 7, and 9 to 13. The size decides the rest:
 
 - Run Design on Normal or Risky work only when the shape is open: a new module,
   interface, or data model, or more than one reasonable design.
-- Take the lightest size that fits. Only Risky is not a judgment call: anything on
-  its list is at least Risky, however few lines change.
+- Take the lightest size that fits. Only Risky is not a judgment call: a
+  behavior change to anything on its list is at least Risky, however few lines change.
 - If the work proves bigger or riskier than its size, move up, run what the new size
   adds, and say so.
 - Skip a stage that an existing spec, tickets, or an agreed `$architect` design

@@ -8,8 +8,8 @@ description: Use when the user says "orchestrate", "use sub-agents", "keep rotat
 You are the **lead**. Helpers build; you plan, brief, check, and commit. Keep the
 work moving through many small tasks and fresh helpers: high **churn**.
 
-Leave the building to helpers even when doing it yourself looks quicker. The one
-exception is a fix of a few lines that is shorter than its brief.
+Leave all the building to helpers, small fixes included, even when doing it yourself
+looks quicker.
 
 ## Pick the model
 
@@ -22,8 +22,8 @@ If a named model is unavailable, tell the user and stop. Never switch it unasked
 ## Cut the tasks
 
 Before starting the first helper, write the task list where the user can see it: the
-harness's to-do list, or a short message. A task is small enough when
-all of these hold:
+harness's to-do list, or a short message. A task is small enough when all of these
+hold:
 
 - It has one outcome, stated in one sentence.
 - It names the files it may edit, and no running task shares them.
@@ -57,13 +57,13 @@ Goal: <one outcome>
 Repo: <abs path>  Read first: <files, docs, or commits>
 Edit only: <paths>  Out of scope: <what to leave alone>
 Prove it with: <one narrow command>
-Do not commit, push, start sub-agents, or run the full test suite, a build, or a
-dev server.
+Do not push, start sub-agents, or run the full test suite, a build, or a dev server.
+Commits: <none, the lead commits | commit to your own branch and report the SHA>
 If something is unclear or missing, stop and say so. Do not guess or leave blanks.
 Reply: PASS, ISSUES, or BLOCKED; files changed; the command and its real output.
 ```
 
-In a separate worktree, have the helper commit to its own branch and report the SHA.
+Use the second commit option only for a helper in its own worktree.
 
 Heavy commands (full suite, build, end-to-end tests, dev server) are yours. Run one
 at a time, when no helper is testing.
@@ -72,17 +72,18 @@ at a time, when no helper is testing.
 
 A helper's report is a claim. For each finished task:
 
-- Read its diff, and open new files in full, since `git diff` leaves them out. Look for edits outside its paths, invented facts, and weakened or
-  deleted tests.
+- Read its diff, and open new files in full, since `git diff` leaves them out. Look
+  for edits outside its paths, invented facts, and weakened or deleted tests.
 - Run its proof command yourself.
 - Commit it, staging its paths by name, or merge its branch.
 
 If it fails, start a fresh helper with the evidence of what went wrong. After a
 second failure, cut the task smaller. If no model was named, also move it up to the
-Balanced tier. After a third, do that task yourself and say so in the report.
+Balanced tier, then to Strong. If it still fails, mark it blocked with the evidence
+and carry on with the tasks that do not need it.
 
 ## Finish
 
 Done means every task is checked and committed or reported as blocked, and the full
 check has passed on the combined result. Report what was built, the model used, how
-many tasks needed a retry, what you built yourself, and what is blocked.
+many tasks needed a retry, and what is blocked.

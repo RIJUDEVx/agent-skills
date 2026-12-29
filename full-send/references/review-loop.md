@@ -19,7 +19,8 @@ creep, and push back when a finding is wrong.
 - Normal size: 1 round. Risky size: up to 3. More only when the user asks. Round 1 is
   full. Later rounds check only changed code and open findings.
 - With 1 round, fix or decline each finding, prove each fix yourself, and move on. If
-  a fix changes something on the Risky list, the work is Risky: run another round.
+  a fix changes something on the Risky list, the work is now Risky: run what that
+  size adds, `interrogate` included.
 - Stop early if a round returns only nits. Declined nits and comment, doc, or
   format-only fixes need no new round.
 - One reviewer only. The reviewer must not start subagents or reviewers.

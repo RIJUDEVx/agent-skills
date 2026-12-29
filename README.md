@@ -28,11 +28,11 @@ A common path: `$architect` to agree on the shape, then `$full-stop` to build it
    - **Small:** one obvious, local change. It builds, proves, and ships it, with no outside review.
    - **Normal:** adds the impact check, `code-review`, and one round with an outside reviewer.
    - **Risky:** auth, permissions, payments, stored data, migrations, or concurrency. Adds `interrogate` and up to three review rounds.
-   - **Big:** too big for one session. It designs first, cuts the work into tickets, and reviews each slice at its own size.
+   - **Big:** too big for one session, or several slices that ship separately. It designs first, cuts the work into tickets, and reviews each slice at its own size.
 
    If the shape is open, it runs `architect` first and makes the design decisions itself.
-3. **Impact check.** It asks what else the change could break, and proves the one fact the change depends on.
-4. **Build and prove.** It tests first where a test is cheap. Proof means something it saw in the session: a reproduction that now passes, the repo's CI command, or the running app for UI changes. Beyond Small, `orchestrate` leads low-cost sub-agents through the build.
+3. **Impact check** (not for Small). It asks what else the change could break, and proves the one fact the change depends on.
+4. **Build and prove.** It tests first where a test is cheap. Proof means something it saw in the session: a reproduction that now passes, the repo's CI command, or the running app for UI changes. Small work and few-line fixes are built in the main thread. For the rest, or when I name a model, `orchestrate` leads sub-agents through the build.
 5. **Review.** The passes its size calls for, and it fixes or declines each finding before the next:
    - `code-review` checks the repo's standards and the original spec.
    - `interrogate` has several models try to break risky changes (auth, payments, data loss, concurrency). Only findings a run proves count.

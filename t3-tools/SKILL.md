@@ -93,10 +93,10 @@ To set a model:
 | Cheap strong | Strong work that runs many times, such as review rounds | `opencode` / `opencode-go/deepseek-v4.1-flash` / `variant: high`; `opencode` / `opencode-go/muse-ember-1.1` / `variant: high` |
 
 Opus, Gemini, and DeepSeek are three different families. When a skill
-asks for models from different families, take them from Strong (skipping
-whichever family this session already runs on). Favourites not in the table run
-only when the user names them or every listed entry is unavailable. Always
-confirm availability via `orchestrator_capabilities` with `search`.
+asks for models from different families, take them from Strong, one per
+family. This session's own family counts, since a sub-agent starts with fresh
+context. Favourites not in the table run only when the user names them or every
+listed entry is unavailable. Always confirm availability via `orchestrator_capabilities` with `search`.
 
 ## Parameters that fail when wrong
 
