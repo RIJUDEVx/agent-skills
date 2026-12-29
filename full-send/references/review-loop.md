@@ -16,11 +16,10 @@ creep, and push back when a finding is wrong.
 
 ### Budget
 
-- Default: 3 rounds total. Round 1 is full. Later rounds check only changed code
-  and open findings.
-- Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a blocker or should stays open with evidence, or when
-  the user asks.
+- Normal size: 1 round. Risky size: up to 3. More only when the user asks. Round 1 is
+  full. Later rounds check only changed code and open findings.
+- With 1 round, fix or decline each finding, prove each fix yourself, and move on. If
+  a fix changes something on the Risky list, the work is Risky: run another round.
 - Stop early if a round returns only nits. Declined nits and comment, doc, or
   format-only fixes need no new round.
 - One reviewer only. The reviewer must not start subagents or reviewers.
@@ -36,7 +35,8 @@ pre-failing checks in the brief.
 
 In T3 Code, send each round with `delegate_task` (`role: "review"`,
 `mode: "async"`) and a new `clientRequestId`. Save the `taskId`. Do not use
-`t3_thread_send` on the child thread for a review round. Do not edit scoped files
+`t3_thread_send` on the child thread for a review round unless the user asks to
+keep working with that reviewer. Do not edit scoped files
 while review runs. Wait for the notice. Do not poll or start a second reviewer.
 Timeout, error, or no reply is not approval. On failure, cancel, verify it has
 stopped, and restart with the ledger.
@@ -83,8 +83,8 @@ changed code only. Mark each old id `resolved` or `still open: <reason>`.
 
 ### Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open, and no
-concern of your own. Stuck: an item stays disputed after two replies, or the
+Agreed: no blocker or should open, no concern of your own, and either APPROVE on the
+current behavior diff or, with 1 round, your own proof of each fix. Stuck: an item stays disputed after two replies, or the
 budget ends. Show both sides in 2-3 lines each. The user decides. Budget end is
 not approval.
 

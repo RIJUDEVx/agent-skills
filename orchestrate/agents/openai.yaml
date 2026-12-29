@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Lead rotating low-cost sub-agents and check their work"

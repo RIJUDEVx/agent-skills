@@ -24,19 +24,22 @@ A common path: `$architect` to agree on the shape, then `$full-stop` to build it
 ## What a `$full-send` run does
 
 1. **Frame.** It writes the goal, what "done" means, what is out of scope, and how it will prove the change works.
-2. **Size.** It picks a route:
-   - **Direct:** one small concern. It builds the change straight away.
-   - **Design:** it fits one session, but the shape is open. It runs `architect` first and makes the design decisions itself.
-   - **Split:** too big for one session. It designs, cuts the work into tickets, and builds them in parallel worktrees.
+2. **Size.** It picks a size, and the size decides which of the later steps run:
+   - **Small:** one obvious, local change. It builds, proves, and ships it, with no outside review.
+   - **Normal:** adds the impact check, `code-review`, and one round with an outside reviewer.
+   - **Risky:** auth, permissions, payments, stored data, migrations, or concurrency. Adds `interrogate` and up to three review rounds.
+   - **Big:** too big for one session. It designs first, cuts the work into tickets, and reviews each slice at its own size.
+
+   If the shape is open, it runs `architect` first and makes the design decisions itself.
 3. **Impact check.** It asks what else the change could break, and proves the one fact the change depends on.
-4. **Build and prove.** It tests first where a test is cheap. Proof means something it saw in the session: a reproduction that now passes, the repo's CI command, or the running app for UI changes.
-5. **Review.** Up to three passes, and it fixes or declines each finding before the next:
+4. **Build and prove.** It tests first where a test is cheap. Proof means something it saw in the session: a reproduction that now passes, the repo's CI command, or the running app for UI changes. Beyond Small, `orchestrate` leads low-cost sub-agents through the build.
+5. **Review.** The passes its size calls for, and it fixes or declines each finding before the next:
    - `code-review` checks the repo's standards and the original spec.
    - `interrogate` has several models try to break risky changes (auth, payments, data loss, concurrency). Only findings a run proves count.
-   - A review loop with one outside model, three rounds at most.
+   - A review loop with one outside model: one round, or up to three for risky work.
 6. **Ship.** It opens the PR with the repo's own PR rules, waits for CI, and answers review comments.
 7. **Merge or stop.** `$full-send` merges only when the proof covers the whole diff, the required check is green on the latest commit, and no review asks for changes. `$full-stop` stops here.
-8. **Report.** It lists the route, which stages ran or were skipped and why, the proof, and every decision it made for you.
+8. **Report.** It lists the size and why, which stages ran, the proof, and every decision it made for you.
 
 It asks you only when it can't prove the change, can't get the checks to pass, or the next step is risky (deleting data, touching production, closing a PR). Everything else it decides and lists in the report.
 
@@ -45,6 +48,7 @@ It asks you only when it can't prove the change, can't get the checks to pass, o
 You can type these too, but usually another skill or the agent pulls them in.
 
 - **[grilling](./grilling/SKILL.md)**: Asks you questions in numbered rounds, each with a recommended answer. Records agreed terms in `GLOSSARY.md` and hard-to-reverse decisions as ADRs.
+- **[orchestrate](./orchestrate/SKILL.md)**: The thread plans and checks while low-cost sub-agents build. Small tasks, three at a time, a fresh sub-agent for each one. Say "orchestrate" or name a model to use.
 - **[code-review](./code-review/SKILL.md)**: Reviews a diff on two separate axes at once: does it follow the repo's rules, and does it do what the issue asked.
 - **[interrogate](./interrogate/SKILL.md)**: Has 3 or 4 models from different families try to break a change. A finding counts only if a command shows the failure.
 - **[unslop](./unslop/SKILL.md)**: Rewrites PR bodies and docs so they don't read as machine-written.
@@ -119,7 +123,7 @@ Most of these started as other people's skills. I cut them down, joined them int
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) and the `impeccable` skill is Apache 2.0.
 - [alejandrobailo/no-use-effect](https://github.com/alejandrobailo/no-use-effect): `no-use-effect`.
 
-`pr` is written here. It started from the selegic-core PR skill, with the repo-specific parts replaced by rules for reading a repo's own conventions. `impeccable` carries local additions: `reference/details-states.md` and the edits recorded in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+`pr` and `orchestrate` are written here. `pr` started from the selegic-core PR skill, with the repo-specific parts replaced by rules for reading a repo's own conventions. `impeccable` carries local additions: `reference/details-states.md` and the edits recorded in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
 
 ## License
 

@@ -55,48 +55,57 @@ Look up the repo's rules before you open a PR:
 
 ## Stages
 
-Run every stage in order. The user names only `$full-stop` or `$full-send`; picking
-the skills is your job. Record each stage as run or skipped, with the reason, and
-put that ledger in the report. A stage marked "may skip" needs a stated reason.
+Pick the size at stage 2, then run only the stages that size calls for, in order.
+The user names only `$full-stop` or `$full-send`; picking the skills is your job. The
+report's ledger is the size, why, and the stages you ran.
 
 | # | Stage | Do |
 |---|---|---|
 | 1 | Frame | Write the goal, the done condition, what is out of scope, and how you will prove it, before any code |
-| 2 | Size | Pick Direct, Design, or Split. See "Routes" |
-| 3 | Impact | Use the Blast radius mode of `interrogate`: who and what this touches, and the one fact it is safe because of. May skip only for a local change with no shared code, schema, API, auth, or data |
-| 4 | Design | Design and Split routes, when the shape is open: run `architect` |
-| 5 | Plan | Split route: run `to-tickets` |
-| 6 | Build | Read the `implement` guide. Direct and Design use its TDD loop when there is a cheap test target. Split uses "Fan out a spec". Start from a fresh base: `git fetch`, then branch from `origin/<base>` (or rebase the task branch onto it). Commit each step once its check passes, staging the paths you changed by name. Use the smallest change that works, and fix the case that happened, not every case that could |
+| 2 | Size | Pick Small, Normal, Risky, or Big. See "Sizes" |
+| 3 | Impact | Use the Blast radius mode of `interrogate`: who and what this touches, and the one fact it is safe because of |
+| 4 | Design | Run `architect` |
+| 5 | Plan | Run `to-tickets` |
+| 6 | Build | Build it in this thread when it is Small or a fix of a few lines. Otherwise, or whenever the user named a model, lead the build with `orchestrate`. Use the `implement` guide's TDD loop when there is a cheap test target, and its "Fan out a spec" for Big. Start from a fresh base: `git fetch`, then branch from `origin/<base>` (or rebase the task branch onto it). Commit each step once its check passes, staging the paths you changed by name. Use the smallest change that works, and fix the case that happened, not every case that could |
 | 7 | Prove | Run the proof from stage 1, plus anything impact flagged. See "Proof" |
 | 8 | Review | Run each pass in "Review passes". Fix or decline every finding before the next pass |
 | 9 | Open the PR | Rebase onto `origin/<base>`, then open the PR with the repo rules above (in T3 Code, prefer `pull_request_create`, or `gh pr create` + `link_pull_request` when `--attach` uploads or `--project` boards are needed). Write the body through `unslop`, with one short line on how you proved the change unless the template covers it |
-| 10 | Push and gate | Push a tested commit rebased onto fresh `origin/<base>` and run any local check the repo docs require. Let the push settle before `gh pr ready` / `pull_request_update({ ready: true })` (never mark ready in the same second as `git push`, or concurrency cancellation can skip CI cleanly) — many repos skip CI on drafts, so marking ready starts the gate. Verify an executed workflow ran (not `skipped`) and passed on the head SHA, then start the watcher (`until: "merged"` when merging yourself, `"checks"` otherwise). See "Watching" |
+| 10 | Push and gate | Push a tested commit rebased onto fresh `origin/<base>` and run any local check the repo docs require. Let the push settle before `gh pr ready` / `pull_request_update({ ready: true })` (never mark ready in the same second as `git push`, or concurrency cancellation can skip CI cleanly) — many repos skip CI on drafts, so marking ready starts the gate. Verify an executed workflow ran (not `skipped`) and passed on the head SHA (`pull_request_read` hides passed and skipped runs, so list them with its `passedAndSkippedRunsCursor`), then start the watcher (`until: "merged"` when merging yourself, `"checks"` otherwise). See "Watching" |
 | 11 | Babysit | Fix real findings and CI failures. Get proof for each fix before you push it. See "Review rules" |
 | 12 | Merge | When the merge gate passes. If the repo uses a merge queue or auto-merge, stay until GitHub reports the PR as merged |
-| 13 | Report | The route and why, the stage ledger, the PR link, the merge commit, your proof, the reviewer model used (and any substitution), and each decision you made for the user |
+| 13 | Report | The size and why, the stages run, the PR link, the merge commit, your proof, the reviewer model used (and any substitution), and each decision you made for the user |
 
-### Routes
+### Sizes
 
 Use what this session already shows. If that does not settle it, start one
-read-only scout sub-agent on the cheapest capable model. It reports the files and
-modules involved, any new or changed public interface or schema, how many slices
-could ship independently, and any existing spec, tickets, or ADRs. It does not
-edit. The route is your decision, not the scout's.
+read-only scout on the Fast tier. It reports the files and modules involved, any
+new or changed public interface or schema, how many slices could ship
+independently, and any existing spec, tickets, or ADRs. The size is your decision,
+not the scout's.
 
-| Route | Use when |
-|---|---|
-| Direct | One concern, the shape is obvious, and it fits one session |
-| Design | It fits one session, but the shape is open: a new module, interface, or data model, or more than one reasonable design |
-| Split | It is too big for one session, or it holds several slices that ship independently |
+Every size runs stages 1, 2, 6, 7, and 9 to 13. The size decides the rest:
 
-If a spec or tickets exist, or an agreed `$architect` design does, skip the stages
-they already cover. Take the lightest route that fits. If the work proves bigger
-than the route, move up one and say so. All routes end in one PR, or in a stack
-when stacked PRs were asked for.
+| Size | Use when | Also run |
+|---|---|---|
+| Small | One concern with an obvious shape, no change to a shared interface or schema, and nothing on the Risky list | Nothing. For stage 8, read your own diff once |
+| Normal | One session of work that is neither Small nor Risky | Impact, `code-review`, one review round |
+| Risky | It touches auth, permissions or who can see which data, payments, stored data, a migration, or concurrency | Impact, `code-review`, `interrogate`, up to three review rounds |
+| Big | Too big for one session, or several slices that ship independently | Impact, Design, and Plan for the whole. Then review each slice at its own size |
+
+- Run Design on Normal or Risky work only when the shape is open: a new module,
+  interface, or data model, or more than one reasonable design.
+- Take the lightest size that fits. Only Risky is not a judgment call: anything on
+  its list is at least Risky, however few lines change.
+- If the work proves bigger or riskier than its size, move up, run what the new size
+  adds, and say so.
+- Skip a stage that an existing spec, tickets, or an agreed `$architect` design
+  already covers.
+
+All sizes end in one PR, or in a stack (see "Stacked PRs").
 
 ### Stacked PRs
 
-When the user asks for stacked PRs, or the slices of a Split route must land in
+When the user asks for stacked PRs, or the slices of Big work must land in
 order, build them with `gh stack` instead of one PR (see the `gh` skill,
 `references/stacked-prs.md`). In a non-interactive harness, submit with `--auto` and
 `--open`, since new PRs are drafts otherwise. Every layer still needs its own
@@ -109,34 +118,29 @@ owns, and call `unwatch_pull_request` before any handoff or question.
 
 ### Review passes
 
-| Pass | Runs |
-|---|---|
-| `code-review` | Every behavior change: repo standards and the spec |
-| `interrogate`, review mode | Split route, a real risk from impact, or anything touching auth, permissions, payments, data loss, or concurrency |
-| Review loop | Every behavior change. See "Review loop" |
-
-Comment, doc, or format-only changes run the last pass only. `interrogate` findings
-count only when a run proves them.
+Run the passes your size calls for, in this order: `code-review` (repo standards
+and the spec), `interrogate` in review mode, then the review loop. `interrogate`
+findings count only when a run proves them. Comment, doc, or format-only changes are
+Small.
 
 ### Models
 
 A model the user names with the request (`using only model:<provider>/<model>`)
 runs every sub-agent on this task, reviewers included, and replaces the table
-below. This thread plans, integrates and checks; it hands the build work to that
-model rather than doing it on its own. Otherwise every sub-agent model comes from
-the tiers in the `t3-tools` skill ("Choosing a model"). That skill also says how
-to set one and what to do when one fails.
+below. Otherwise every sub-agent model comes from the tiers in the `t3-tools` skill
+("Choosing a model"). That skill also says how to set one and what to do when one
+fails.
 
 | Work | Tier |
 |---|---|
-| Scout, build, merge work, `code-review` | Fast. Move a job up to Balanced if a Fast model gets it wrong twice |
+| Scout, build, merge work, `code-review` | Fast. `orchestrate` says when a job moves up |
 | `architect` runners | Strong: Opus plus one OpenCode model, so two families |
 | `interrogate` reviewers | Strong: all three models, one per family |
 | Review loop | Cheap strong, first model (see `references/review-loop.md`) |
 
 ### Loading
 
-`code-review`, `interrogate`, `unslop`, and `t3-tools` are normal skills. Load
+`orchestrate`, `code-review`, `interrogate`, `unslop`, and `t3-tools` are normal skills. Load
 `architect` from `/Users/home/.agents/skills/architect/SKILL.md`. Load the others
 from `/Users/home/.agents/skills/full-send/routes/<name>/GUIDE.md`: `to-tickets`
 and `implement`.
@@ -180,7 +184,7 @@ Ask the user.
 
 ## Review loop
 
-Before stage 8's last pass, read `/Users/home/.agents/skills/full-send/references/review-loop.md` and follow it. It holds the
+When your size calls for review rounds, read `/Users/home/.agents/skills/full-send/references/review-loop.md` and follow it. It holds the
 reviewer model, budget, round brief, and stop rules.
 
 ## Review rules

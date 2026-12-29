@@ -20,6 +20,8 @@ Commit your work to the current branch.
 
 Use this mode when the work is a spec with a task graph of tickets. Otherwise implement the one piece directly.
 
+Lead it with the `orchestrate` skill: its three-helper cap covers implementers and mergers together, and a ticket too big for one of its tasks is cut into several.
+
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 
 Read the repo's tracker docs, checking `.agents/docs/issue-tracker.md` and `.agents/docs/triage-labels.md` first, then `docs/agents/`. If none exist, ask the user for the tracker and labels.
@@ -30,7 +32,7 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+**Implementer subagents** should be run in the background where possible so finished work can be checked while others run.
 
 ### Steps
 
@@ -47,7 +49,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. After every conflict or dead-code cleanup, run a Preservation Audit: inspect callers and both branch versions to ensure the surviving code retains intended batching, caching, and other optimizations.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets as slots free.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
 
